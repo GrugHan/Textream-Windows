@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\TextreamWindows.Core\TextreamWindows.Core.csproj" />
+    <ProjectReference Include="..\TextreamWindows.Speech\TextreamWindows.Speech.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Textream</AssemblyName>
+    <RootNamespace>TextreamWindows.App</RootNamespace>
+    <AssemblyTitle>Textream</AssemblyTitle>
+    <Product>Textream</Product>
+    <!-- 免安裝版的版本號，也用在 zip 檔名（scripts/publish.py）。第一次公開前的預覽版 -->
+    <Version>0.12.0</Version>
+    <ApplicationIcon>Assets/textream-windows.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets/textream-windows.png" />
+    <!-- 同一張圖再內嵌一份給程式碼讀（AppIcon），不靠 pack 路徑，測試裡也拿得到 -->
+    <EmbeddedResource Include="Assets/textream-windows.png" LogicalName="TextreamWindows.AppIcon.png" />
+  </ItemGroup>
+
+</Project>
