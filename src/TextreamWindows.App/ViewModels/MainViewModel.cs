@@ -726,8 +726,8 @@ public sealed class MainViewModel : ObservableObject
         return OverlayStyle switch
         {
             OverlayStyle.Capsule => OverlayLayout.Capsule(displays, CapsuleWidth, CapsuleHeight),
-            OverlayStyle.Floating => OverlayLayout.Floating(displays, _floatingBounds),
-            _ => OverlayLayout.FullScreen(displays, SelectedDisplay?.Info.Name),
+            OverlayStyle.FullScreen => OverlayLayout.FullScreen(displays, SelectedDisplay?.Info.Name),
+            _ => OverlayLayout.Floating(displays, _floatingBounds),
         };
     }
 

@@ -34,8 +34,8 @@ public sealed class AppSettings
     /// <summary>定速捲動與有講話才捲的速度，每秒幾個字。</summary>
     public double ScrollSpeed { get; set; } = Session.ScrollSpeed.Default;
 
-    /// <summary>浮層樣式，預設頂端膠囊（鏡頭在螢幕頂端正中央，第 3 節）。</summary>
-    public OverlayStyle OverlayStyle { get; set; } = OverlayStyle.Capsule;
+    /// <summary>首次使用默认打开可拖动的悬浮窗口。</summary>
+    public OverlayStyle OverlayStyle { get; set; } = OverlayStyle.Floating;
 
     public double CapsuleWidth { get; set; } = OverlayLayout.DefaultCapsuleWidth;
 
@@ -98,6 +98,7 @@ public sealed class AppSettings
         {
             settings = new(); // 壞掉的設定檔：用預設值，下次存檔時蓋掉
         }
+        if (!Enum.IsDefined(settings.OverlayStyle)) settings.OverlayStyle = OverlayStyle.Floating;
         settings.ScrollSpeed = Session.ScrollSpeed.Clamp(settings.ScrollSpeed);
         settings.CapsuleWidth = Math.Clamp(settings.CapsuleWidth, OverlayLayout.CapsuleMinWidth, OverlayLayout.CapsuleMaxWidth);
         settings.CapsuleHeight = Math.Clamp(settings.CapsuleHeight, OverlayLayout.CapsuleMinHeight, OverlayLayout.CapsuleMaxHeight);

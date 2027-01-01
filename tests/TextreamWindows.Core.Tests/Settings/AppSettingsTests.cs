@@ -122,11 +122,21 @@ public sealed class AppSettingsTests : IDisposable
     }
 
     [Fact]
-    public void OverlayDefaultsToTheTopCapsule()
+    public void OverlayDefaultsToFloatingWhenStyleIsUnknown()
+    {
+        var path = PathOf("invalid.json");
+        File.WriteAllText(path, """{ "overlayStyle": 99, "scrollSpeed": 2 }""");
+        var settings = AppSettings.Load(path);
+        Assert.Equal(OverlayStyle.Floating, settings.OverlayStyle);
+        Assert.Equal(2, settings.ScrollSpeed);
+    }
+
+    [Fact]
+    public void OverlayDefaultsToFloating()
     {
         var settings = AppSettings.Load(PathOf("沒有這個檔.json"));
 
-        Assert.Equal(OverlayStyle.Capsule, settings.OverlayStyle); // 第 3 節：鏡頭在頂端正中央
+        Assert.Equal(OverlayStyle.Floating, settings.OverlayStyle);
         Assert.Equal(OverlayLayout.DefaultCapsuleWidth, settings.CapsuleWidth);
         Assert.Equal(OverlayLayout.DefaultCapsuleHeight, settings.CapsuleHeight);
         Assert.Null(settings.FloatingBounds);

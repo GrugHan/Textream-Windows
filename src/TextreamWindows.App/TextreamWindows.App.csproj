@@ -13,10 +13,10 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>Textream</AssemblyName>
     <RootNamespace>TextreamWindows.App</RootNamespace>
-    <AssemblyTitle>Textream</AssemblyTitle>
-    <Product>Textream</Product>
+    <AssemblyTitle>Textream-Windows</AssemblyTitle>
+    <Product>Textream-Windows</Product>
     <!-- 免安裝版的版本號，也用在 zip 檔名（scripts/publish.py）。第一次公開前的預覽版 -->
-    <Version>0.12.1</Version>
+    <Version>0.12.2</Version>
     <ApplicationIcon>Assets/textream-windows.ico</ApplicationIcon>
   </PropertyGroup>
 

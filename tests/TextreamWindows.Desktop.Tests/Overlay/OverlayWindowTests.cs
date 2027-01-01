@@ -191,7 +191,7 @@ public class OverlayWindowTests
                     window.UpdateLayout();
                     Assert.Equal("第七期口播",vm.FileLabel);
                     Assert.True(files.IsVisible && !input.IsVisible);
-                    Assert.Equal("Textream",window.Title);
+                    Assert.Equal("Textream-Windows",window.Title);
                 }
             }
             finally { vm.ScriptText = originalText; window.Close(); }

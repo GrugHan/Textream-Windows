@@ -75,6 +75,8 @@ def main() -> int:
         "-o", str(folder),
     ])
 
+    # A separate icon path lets existing shortcuts bypass a cached executable icon.
+    shutil.copy2(APP.parent / "Assets" / "textream-windows.ico", folder / "Textream-Windows.ico")
     source = model_source()
     target = folder / "models" / MODEL_A
     target.mkdir(parents=True)

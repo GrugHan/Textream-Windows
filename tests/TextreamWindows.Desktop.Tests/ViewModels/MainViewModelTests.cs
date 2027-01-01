@@ -301,7 +301,8 @@ public sealed class MainViewModelTests : IDisposable
     public async Task EachOverlayStyleRemembersItsOwnFontSize()
     {
         var first = Create();
-        Assert.Equal(22, first.OverlayFontSize); // 頂端膠囊預設
+        first.OverlayStyle = OverlayStyle.Capsule;
+        Assert.Equal(22, first.OverlayFontSize);
         first.OverlayFontSize = 30;
         first.OverlayStyle = OverlayStyle.Floating;
         Assert.Equal(28, first.OverlayFontSize);
@@ -517,9 +518,23 @@ public sealed class MainViewModelTests : IDisposable
     // ── 浮層（第 5.2 步） ──
 
     [Fact]
-    public async Task StartingShowsTheTopCapsuleByDefault()
+    public async Task StartingShowsAFloatingWindowByDefault()
     {
         var vm = Create();
+        vm.ScriptText = "今天我们一起试试悬浮窗口";
+        await vm.StartStopAsync();
+
+        var overlay = Assert.Single(_services.Overlays);
+        Assert.Equal(OverlayStyle.Floating, overlay.Style);
+        Assert.Equal(new ScreenRect((1707 - 720) / 2.0, 928 * 0.1, 720, 240), overlay.Bounds);
+        Assert.Equal(28, overlay.FontSize);
+    }
+
+    [Fact]
+    public async Task SelectingCapsuleShowsTheTopCapsule()
+    {
+        var vm = Create();
+        vm.OverlayStyle = OverlayStyle.Capsule;
         vm.ScriptText = "我讀書";
 
         await vm.StartStopAsync();
@@ -547,6 +562,7 @@ public sealed class MainViewModelTests : IDisposable
     public async Task CapsuleUsesTheChosenSizeClamped()
     {
         var vm = Create();
+        vm.OverlayStyle = OverlayStyle.Capsule;
         vm.ScriptText = "我讀書";
         vm.CapsuleWidth = 999;
         vm.CapsuleHeight = 300;
@@ -1135,6 +1151,7 @@ public sealed class MainViewModelTests : IDisposable
     public async Task AResizedCapsuleKeepsItsNewSize()
     {
         var vm = Create();
+        vm.OverlayStyle = OverlayStyle.Capsule;
         vm.ScriptText = "我讀書";
         await vm.StartStopAsync();
         _services.Overlays[0].Bounds = new ScreenRect(600, 0, 480, 240); // 瓦基拖邊框把膠囊拉大

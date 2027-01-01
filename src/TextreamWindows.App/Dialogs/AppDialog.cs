@@ -87,28 +87,28 @@ public sealed class AppDialog : Window
     public bool? SaveChoice => _answered ? _picked : null;
 
     public static AppDialog SaveChanges(string displayName) => new(
-        "Textream",
+        "Textream-Windows",
         $"“{displayName.TrimEnd('*')}”有未保存的更改，是否保存？",
         [new("保存", true, IsPrimary: true, IsCancel: false), new("不保存", false, false, false), new("取消", null, false, IsCancel: true)]);
 
     /// <summary>有新版（照 Mac 版 textream-zh）：前往下載開 GitHub 的發佈頁。</summary>
     public static AppDialog UpdateAvailable(string latestVersion, string currentVersion) => new(
-        "Textream",
+        "Textream-Windows",
         $"有新版本：Textream {latestVersion}\n\n当前版本为 {currentVersion}。更新前请先保存稿件。",
         [new("前往下载", true, IsPrimary: true, IsCancel: false), new("稍后", false, false, IsCancel: true)]);
 
     public static AppDialog Info(string message) => new(
-        "Textream",
+        "Textream-Windows",
         message,
         [new("好", null, IsPrimary: true, IsCancel: true)]);
 
     public static AppDialog Error(string message) => new(
-        "Textream",
+        "Textream-Windows",
         message,
         [new("知道了", null, IsPrimary: true, IsCancel: true)]);
 }
 
-/// <summary>程式圖示（Textream 原版＋四格視窗徽章，scripts/make_icon.py）。從內嵌資源讀，不靠 pack 路徑，測試裡也拿得到。</summary>
+/// <summary>程式圖示（Textream 原版，按 Windows 图标尺寸裁去透明留白）。從內嵌資源讀，不靠 pack 路徑，測試裡也拿得到。</summary>
 public static class AppIcon
 {
     private static readonly Lazy<BitmapFrame?> Frame = new(() =>
