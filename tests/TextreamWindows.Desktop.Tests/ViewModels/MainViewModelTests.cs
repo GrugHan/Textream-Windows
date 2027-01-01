@@ -1164,6 +1164,15 @@ public sealed class MainViewModelTests : IDisposable
     }
 
     [Fact]
+    public void SettingsCheckOpensTheCommunityReleaseAfterConfirmation()
+    {
+        _services.LatestRelease = NewRelease;
+        _services.UpdateAnswer = true;
+        Create().CheckForUpdatesCommand.Execute(null);
+        Assert.Equal("https://github.com/GrugHan/textream-windows/releases/tag/v9.9.0", Assert.Single(_services.OpenedUrls));
+    }
+
+    [Fact]
     public async Task SayingLaterOpensNothing()
     {
         _services.LatestRelease = NewRelease;

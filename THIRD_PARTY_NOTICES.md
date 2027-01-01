@@ -12,7 +12,7 @@
 - 來源：https://github.com/f/textream
 - 參考版本：commit `2c02f3e`（2026-09-07，macOS 1.7.1）
 - 用途：對齊演算法、語音活動偵測、模式狀態機與測試案例照它的 Swift 原始碼移植成 C#
-- 本版沿用 f/textream 的原始 AppIcon，源文件与上游 8f01e1b 的 256 像素图标相同。
+- README 使用 f/textream 的原始 AppIcon（8f01e1b，256 像素）。Windows 程序图标由同项目的 icon_512x512@2x.png（7eb6f00）裁减透明边距并缩放生成。
 - 授權：MIT
 
 ```text

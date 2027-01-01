@@ -209,7 +209,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <DockPanel Margin="0,14,0,12">
-                <Button DockPanel.Dock="Right" Content="完成" Click="ClosePreferences" Padding="18,5" Margin="0" FontSize="13" FontWeight="SemiBold" Style="{DynamicResource PrimaryAction}"/>
+                <Button DockPanel.Dock="Right" Content="完成" Foreground="White" Click="ClosePreferences" Padding="18,5" Margin="0" FontSize="13" FontWeight="SemiBold" Style="{DynamicResource PrimaryAction}"/>
                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="设置" VerticalAlignment="Center"/>
             </DockPanel>
             <ScrollViewer x:Name="PrefsScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -296,7 +296,9 @@
                         <TextBlock Width="109" VerticalAlignment="Center" Text="版本" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding VersionText}" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                            <Button Content="检查更新" Command="{Binding CheckForUpdatesCommand}"/>
+                            <Button Content="检查更新" Command="{Binding CheckForUpdatesCommand}"
+                                    xmlns:updates="clr-namespace:TextreamWindows.Core.Updates;assembly=TextreamWindows.Core"
+                                    ToolTip="{x:Static updates:UpdateCheck.ReleasesPage}"/>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>

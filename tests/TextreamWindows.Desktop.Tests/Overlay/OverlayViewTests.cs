@@ -90,8 +90,10 @@ public class OverlayViewTests
 
     private static bool Dim(byte b, byte g, byte r, byte a) => a > 200 && r is > 50 and < 120 && Math.Abs(r - b) < 20;
 
-    /// <summary>强调色（目前的字、音量條讀過的那段）。</summary>
+    /// <summary>蓝紫色的音波进度。</summary>
     private static bool Accent(byte b, byte g, byte r, byte a) => a > 200 && b > 190 && b > r + 55 && b > g + 48;
+
+    private static bool ReadingYellow(byte b, byte g, byte r, byte a) => a > 200 && r > 200 && g > 165 && b < 40;
 
     private static List<(int X, int Y)> Where(byte[] bgra, int width, Func<byte, byte, byte, byte, bool> match)
     {
@@ -127,7 +129,7 @@ public class OverlayViewTests
     }
 
     [Fact]
-    public void ReadTextIsDimTheCurrentCharacterIsAccentAndTheRestIsBright()
+    public void ReadTextIsDimTheCurrentCharacterIsYellowAndTheRestIsBright()
     {
         var pixels = OnSta(() =>
         {
@@ -138,25 +140,25 @@ public class OverlayViewTests
         });
 
         Assert.True(Where(pixels, 700, Dim).Count > 200, "讀過的字要變淡");
-        Assert.True(Where(pixels, 700, Accent).Count > 30, "目前的字是强调色");
+        Assert.True(Where(pixels, 700, ReadingYellow).Count > 30, "目前的字是黄色");
         Assert.True(Where(pixels, 700, Bright).Count > 500, "後面還沒讀的亮白");
     }
 
     [Fact]
-    public void TheAccentHighlightSpansSeveralCharacters()
+    public void TheYellowHighlightSpansSeveralCharacters()
     {
-        // 瓦基 2026-10-08：只標一個中文字太少，改成一次 2～4 個字（ReadingHighlight）。開頭「簡單來說」四個字都使用强调色
+        // 瓦基 2026-10-08：只標一個中文字太少，改成一次 2～4 個字（ReadingHighlight）。開頭「簡單來說」四個字都使用黄色
         var pixels = OnSta(() =>
         {
             var view = Create(OverlayStyle.Floating, FollowMode.WordTracking, 700, 300);
             return Render(view, 700, 300, "floating-highlight");
         });
 
-        // The footer now has a accent mic even at zero progress. Measure only the script.
-        var accent = Where(pixels, 700, Accent).Where(pixel => pixel.Y < 250).ToList();
+        // The footer now has an accent mic even at zero progress. Measure only the script.
+        var accent = Where(pixels, 700, ReadingYellow).Where(pixel => pixel.Y < 250).ToList();
         var width = accent.Max(p => p.X) - accent.Min(p => p.X);
-        Assert.True(width > 28 * 3, $"强调色寬 {width} 像素，要超過三個 28 號字");
-        Assert.True(width < 28 * 5, $"强调色寬 {width} 像素，不能超過四個字太多");
+        Assert.True(width > 28 * 3, $"黄色寬 {width} 像素，要超過三個 28 號字");
+        Assert.True(width < 28 * 5, $"黄色寬 {width} 像素，不能超過四個字太多");
     }
 
     [Fact]
@@ -199,8 +201,8 @@ public class OverlayViewTests
         });
 
         var line = (int)(28 * 1.45);
-        // 第一行開頭是强调色的 2～4 個字，所以亮白與强调色一起算
-        var lit = Where(pixels, 700, (b, g, r, a) => Bright(b, g, r, a) || Accent(b, g, r, a));
+        // 第一行開頭是黄色的 2～4 個字，所以亮白與黄色一起算
+        var lit = Where(pixels, 700, (b, g, r, a) => Bright(b, g, r, a) || ReadingYellow(b, g, r, a));
         var first = lit.Count(p => p.Y >= top && p.Y < top + line);
         var second = lit.Count(p => p.Y >= top + line && p.Y < top + 2 * line);
         Assert.True(second > 300, $"第二行要有亮白的字（{second}）");
@@ -247,12 +249,12 @@ public class OverlayViewTests
             view.Update(new OverlayStatus(WordStart(Prompt.Words.Count - 20), TimeSpan.Zero, 0, false));
             Layout(view, 700, 320);
             var pixels = Render(view, 700, 320, "floating-far");
-            // 只看文字區（扣掉最下面的控制列），找强调色的字
-            var text = Where(pixels, 700, Accent).Where(p => p.Y < 320 - 50).ToList();
+            // 只看文字區（扣掉最下面的控制列），找黄色的字
+            var text = Where(pixels, 700, ReadingYellow).Where(p => p.Y < 320 - 50).ToList();
             return (text.Count == 0 ? -1 : text.Average(p => p.Y), 320.0);
         });
 
-        Assert.True(accentY > 0, "找不到目前的字（强调色），可能捲出畫面了");
+        Assert.True(accentY > 0, "找不到目前的字（黄色），可能捲出畫面了");
         Assert.InRange(accentY / height, 0.2, 0.5);
     }
 
@@ -367,7 +369,7 @@ public class OverlayViewTests
     [Fact]
     public void ClickingACharacterGivesItsPosition()
     {
-        // 拿强调色那段當靶：它的第一個字在畫面上哪裡是已知的，點它的左半邊、右半邊都要回那個字
+        // 拿黄色那段當靶：它的第一個字在畫面上哪裡是已知的，點它的左半邊、右半邊都要回那個字
         var display = new PromptDisplay(Prompt);
         var highlight = ReadingHighlight.Range(Prompt, display, WordStart(30));
         var firstWord = Prompt.Words.First(w => w.CharacterRange.Start == highlight.Start);
@@ -378,7 +380,7 @@ public class OverlayViewTests
             var view = Create(OverlayStyle.Floating, FollowMode.WordTracking, 700, 300);
             view.Update(new OverlayStatus(WordStart(30), TimeSpan.Zero, 0, false));
             Layout(view, 700, 300);
-            var accent = Where(Render(view, 700, 300, "floating-click"), 700, Accent).Where(p => p.Y < 300 - 50).ToList();
+            var accent = Where(Render(view, 700, 300, "floating-click"), 700, ReadingYellow).Where(p => p.Y < 300 - 50).ToList();
             var x = accent.Min(p => p.X);
             var y = accent.Average(p => p.Y);
             const double Glyph = 28;
@@ -549,7 +551,7 @@ public class OverlayViewTests
             return Where(pixels, 700, Accent).Count(p => p.Y > 300 - 50);
         });
 
-        Assert.True(footerAccent > 20, "音量條讀過的那段使用强调色");
+        Assert.True(footerAccent > 20, "音量條讀過的那段使用蓝紫色");
     }
 
     [Fact]

@@ -152,6 +152,12 @@ public class OverlayWindowTests
                         vm.Mode = FollowMode.WordTracking;
                         vm.OverlayStyle = OverlayStyle.Floating;
                         Capture("prefs-" + theme);
+                        var done = ((System.Windows.Controls.Grid)prefs).Children
+                            .OfType<System.Windows.Controls.DockPanel>()
+                            .SelectMany(panel => panel.Children.OfType<System.Windows.Controls.Button>())
+                            .Single(button => Equals(button.Content, "完成"));
+                        Assert.Equal(System.Windows.Media.Colors.White,
+                            Assert.IsType<System.Windows.Media.SolidColorBrush>(done.Foreground).Color);
                         vm.Mode = FollowMode.Classic;
                         vm.OverlayStyle = OverlayStyle.Capsule;
                         Capture("classic-" + theme);

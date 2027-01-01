@@ -20,7 +20,7 @@ namespace TextreamWindows.App.Overlay;
 /// <item>中間：整篇講稿排成一長條往上平移（<see cref="ReadingScroll"/>），目前那行停在上方三分之一；
 /// 讀過的變淡、目前要念的 2～4 個字高亮、沒讀的亮白。
 /// 不做上下邊緣淡出：第一版有，還沒讀的第一行被淡出蓋成灰色，瓦基 2026-10-08 要拿掉，三種顏色就夠清楚。</item>
-/// <item>下方：麥克風音量條（讀過的比例那段是黃的）與 ✕ 結束鍵；頂端膠囊再加一條「可以拉」的提示線。</item>
+/// <item>下方：麥克風音量條（已读进度为蓝紫色）與 ✕ 結束鍵；頂端膠囊再加一條「可以拉」的提示線。</item>
 /// <item>讀完：中間換成「✓ 讀完了」。</item>
 /// </list>
 /// 浮層一律深色（跟 Mac 版一樣），不跟系統深淺色；配色要套品牌色時讀 DESIGN.md（第 5 階段步驟 8）。
@@ -32,7 +32,8 @@ public sealed class OverlayView : Border
     private static readonly Color Ink = Colors.White;
     private static readonly Brush AheadBrush = Frozen(Ink);
 
-    private static readonly Brush CurrentBrush = Frozen(BrandPalette.Highlight); // High contrast on black
+    private static readonly Brush ReadingBrush = Frozen(Color.FromRgb(0xFF, 0xD6, 0x0A));
+    private static readonly Brush DoneBrush = Frozen(BrandPalette.Highlight);
     private static readonly Brush MutedBrush = Frozen(Color.FromArgb(0x8C, Ink.R, Ink.G, Ink.B)); // 約 55%
     private static readonly Brush MeterIdleBrush = Frozen(Color.FromArgb(0x33, Ink.R, Ink.G, Ink.B));
 
@@ -111,7 +112,7 @@ public sealed class OverlayView : Border
             IsHitTestVisible = false, TextWrapping = _text.TextWrapping,
             FontFamily = _text.FontFamily, FontSize = _text.FontSize, LineHeight = _text.LineHeight,
             VerticalAlignment = VerticalAlignment.Top,
-            Foreground = CurrentBrush
+            Foreground = ReadingBrush
         };
         _marker = new Border
         {
@@ -137,7 +138,7 @@ public sealed class OverlayView : Border
         var doneText = new TextBlock
         {
             Text = "✓ 读完了",
-            Foreground = CurrentBrush,
+            Foreground = DoneBrush,
             FontSize = Math.Max(18, textSize * 0.9),
             FontWeight = FontWeights.SemiBold,
             HorizontalAlignment = HorizontalAlignment.Center,
