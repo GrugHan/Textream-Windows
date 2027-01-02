@@ -2,7 +2,7 @@
   <img src="docs/logo.png" width="128" height="128" alt="Textream 原版图标">
 </p>
 
-<h1 align="center">Textream-Windows · 简体中文版</h1>
+<h1 align="center">Textream-Windows · 电脑版-简体中文版</h1>
 
 <p align="center"><strong>跟着你的声音走的 Windows 提词器。</strong><br>
 按自己的语速读，当前词亮黄，读过的字变灰。停下来想一想，稿子也会等你。</p>
